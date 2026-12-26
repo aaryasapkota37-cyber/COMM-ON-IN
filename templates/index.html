@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMM ON IN</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+
+<button type="button" id="howToPlayBtn" class="how-to-play">How to Play</button>
+
+    <div class="container">
+        <h1 class="title">COMM ON IN</h1>
+
+        <form id="gameForm" class="game-form">
+            <div class="row">
+                <span id="word1" class="word-box">{{ firstWord }}</span>
+                <span id="word2" class="word-box mystery" data-word="{{ secondWord }}">?</span>
+                <span id="word3" class="word-box mystery" data-word="{{ thirdWord }}">?</span>
+            </div>
+
+
+            <div class="row">
+                <input id="guess1" class="guess-box" autocomplete="off" type="text">
+                <input id="guess2" class="guess-box" autocomplete="off" type="text" disabled>
+                <input id="guess3" class="guess-box" autocomplete="off" type="text" disabled>
+            </div>
+
+            <input type="submit" hidden>
+        </form>
+        <!-- Inside .container, right below </form> -->
+<button type="button" id="nextBtn" class="next-btn">Next</button>
+
+    </div>
+
+    <!-- Correct Popup -->
+    <!-- Correct Popup -->
+<div class="popup-overlay" id="correctPopup" style="display: none;">
+    <div class="popup-box">
+        <h2>You got it!</h2>
+        <div class="popup-actions">
+            <button type="button" id="nextCorrectBtn">Next Puzzle</button>
+            <button type="button" id="closeCorrect">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Incorrect Popup -->
+<div class="popup-overlay" id="incorrectPopup" style="display: none;">
+    <div class="popup-box">
+        <h1> ANSWER: {{guessWord}}</h1>
+        <div class="popup-actions">
+            <button type="button" id="nextIncorrectBtn">Next Puzzle</button>
+            <button type="button" id="closeIncorrect">Close</button>
+        </div>
+    </div>
+</div>
+
+    <!-- how to play pop up-->
+
+   <!-- How to Play Popup -->
+<!-- How to Play 3-Slide Popup -->
+<div class="popup-overlay" id="howToPlayPopup" style="display: none;">
+    <div class="popup-box how-to-play-box">
+
+        <!-- Navigation Arrows -->
+        <button type="button" id="prevSlide" class="slide-arrow arrow-left">&lt;</button>
+        <button type="button" id="nextSlide" class="slide-arrow arrow-right">&gt;</button>
+
+        <!-- Slide 1 -->
+        <div class="howto-slide active-slide">
+            <h2 class="howto-title">Find the common element in the following three words. Two are hidden. Each guess reveals next word</h2>
+
+            <div class="howto-row">
+                <span class="howto-word-box">APPLE</span>
+                <span class="howto-word-box mystery">?</span>
+                <span class="howto-word-box mystery">?</span>
+            </div>
+
+            <div class="howto-row">
+        <span class="howto-guess-box neutral active-typing">FRUIT</span>
+        <span class="howto-guess-box empty"></span>
+        <span class="howto-guess-box empty"></span>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="howto-slide">
+            <h2 class="howto-title">Second Guess.
+                What is common in Apple and Tomato?</h2>
+
+            <div class="howto-row">
+                <span class="howto-word-box">APPLE</span>
+                <span class="howto-word-box">TOMATO</span>
+                <span class="howto-word-box mystery">?</span>
+            </div>
+
+            <div class="howto-row">
+                <span class="howto-guess-box wrong">FRUIT</span>
+                <span class="howto-guess-box neutral active-typing">RED</span>
+                <span class="howto-guess-box empty"></span>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="howto-slide">
+            <h2 class="howto-title">Final Guess</h2>
+
+            <div class="howto-row">
+                <span class="howto-word-box">APPLE</span>
+                <span class="howto-word-box">TOMATO</span>
+                <span class="howto-word-box">CHERRY</span>
+            </div>
+
+            <div class="howto-row">
+                <span class="howto-guess-box wrong">FRUIT</span>
+                <span class="howto-guess-box wrong">RED</span>
+                <span class="howto-guess-box correct">SEED</span>
+            </div>
+        </div>
+
+        <div class="slide-indicator" id="slideIndicator">1 / 3</div>
+        <button type="button" id="closeHowToPlay">Close</button>
+    </div>
+</div>
+
+
+
+    </div>
+    <script>
+const targetWord = "{{ guessWord }}".trim().toUpperCase();
+const wordBoxes = [
+    document.getElementById("word1"),
+    document.getElementById("word2"),
+    document.getElementById("word3")
+];
+const inputs = [
+    document.getElementById("guess1"),
+    document.getElementById("guess2"),
+    document.getElementById("guess3")
+];
+const correctPopup = document.getElementById("correctPopup");
+const incorrectPopup = document.getElementById("incorrectPopup");
+
+
+let currentStep = 0; // 0 = 1st box, 1 = 2nd box, 2 = 3rd box
+
+document.getElementById("gameForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const currentInput = inputs[currentStep];  //helps to track where the program is currently
+    const userGuess = currentInput.value.trim().toUpperCase();
+
+    if (!userGuess) return;
+
+    if (userGuess === targetWord) {
+        currentInput.value = userGuess;
+        currentInput.classList.add("correct");
+        currentInput.disabled = true;
+        correctPopup.style.display = "flex";
+    } else {
+        // Turn current guess box red, keep typed text, disable
+        currentInput.value = userGuess;
+        currentInput.classList.add("wrong");
+        currentInput.disabled = true;
+
+       if (currentStep < 2) {
+    currentStep++;
+
+    // Reveal the next mystery word box
+    const nextWordBox = wordBoxes[currentStep];
+    nextWordBox.textContent = nextWordBox.dataset.word;
+    nextWordBox.classList.remove("mystery");
+
+    // If this is the 3rd and final guess box, show fill-in-the-blanks
+    if (currentStep === 2) {
+        const blanks = Array(targetWord.length).fill("_").join(" ");
+        inputs[currentStep].placeholder = blanks;
+    }
+
+    // Enable and focus the next guess box
+    inputs[currentStep].disabled = false;
+    inputs[currentStep].focus();
+} else {
+    incorrectPopup.style.display = "flex";
+}
+
+    }
+});
+
+document.getElementById("closeCorrect").addEventListener("click", function () {
+    correctPopup.style.display = "none";
+});
+
+document.getElementById("closeIncorrect").addEventListener("click", function () {
+    incorrectPopup.style.display = "none";
+});
+const howToPlayBtn = document.getElementById("howToPlayBtn");
+const howToPlayPopup = document.getElementById("howToPlayPopup");
+const closeHowToPlay = document.getElementById("closeHowToPlay");
+const slides = document.querySelectorAll(".howto-slide");
+const prevSlideBtn = document.getElementById("prevSlide");
+const nextSlideBtn = document.getElementById("nextSlide");
+const slideIndicator = document.getElementById("slideIndicator");
+
+let currentSlide = 0;
+
+function showSlide(index) {
+    slides.forEach((slide, i) => {
+        slide.classList.toggle("active-slide", i === index);
+    });
+    slideIndicator.textContent = `${index + 1} / ${slides.length}`;
+    prevSlideBtn.disabled = index === 0;
+    nextSlideBtn.disabled = index === slides.length - 1;
+}
+
+howToPlayBtn.addEventListener("click", function () {
+    currentSlide = 0; // Always open on slide 1
+    showSlide(currentSlide);
+    howToPlayPopup.style.display = "flex";
+});
+
+prevSlideBtn.addEventListener("click", function () {
+    if (currentSlide > 0) {
+        currentSlide--;
+        showSlide(currentSlide);
+    }
+});
+
+nextSlideBtn.addEventListener("click", function () {
+    if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+    }
+});
+
+closeHowToPlay.addEventListener("click", function () {
+    howToPlayPopup.style.display = "none";
+});
+function loadNextPuzzle() {
+    window.location.reload();
+}
+
+document.getElementById("nextBtn").addEventListener("click", loadNextPuzzle);
+document.getElementById("nextCorrectBtn").addEventListener("click", loadNextPuzzle);
+document.getElementById("nextIncorrectBtn").addEventListener("click", loadNextPuzzle);
+
+    </script>
+
+</body>
+</html>
