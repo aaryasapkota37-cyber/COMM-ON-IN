@@ -1,16 +1,22 @@
 # COMM ON IN
 # VIDEO LINK: https://youtu.be/TEaGiScKbsE
+# GAME LINK: https://comm-on-in-1.onrender.com/
 #### Description:
 
-COMM ON IN is a web based word game inspired by the very popular WORDLE. Here's how it works. Given are three words that have something in common. User has three attempts to guess what the common element is. Sounds simple? Nah! There's a catch! Only the first word is visible for the first guess . If the user guesses incorrect then the second word is revealed for the second guess .And again for the last one. Either the user gets it right in any one of those attempts, or the game is over. You cannot redo the same puzzle twice. Once it's gone, it's gone. Refreshing the page will give a new set of words. This game is designed for students/office workers for a quick break between tasks or taking their mind off for a quick refreshment. It serves the same purpose that wordle does. The game is just a singular webpage with no logins and unnecessary stuff. I intentionally designed it this way prioriting simplicity, time efficiency and user retention. Since, I am a wordle addict. A game similar to it was a very obvious idea to pursue.
+## How to Play
+1. You are given 3 clues that share a common physical part, property, or material (e.g., `APPLE`, `TOMATO`, `CHERRY` → `SEED`).
+2. Two of the three clues start hidden as mystery boxes.
+3. You have **3 guesses**. Each wrong guess turns red, disables that input, and reveals the next clue.
+4. On your 3rd and final attempt, fill-in-the-blank letter hints appear to help you solve it.
 
-# Implementation details:
+## Tech Stack
+- **Backend:** Python, Flask, Gunicorn
+- **Database:** SQLite (`project.db`) with `cs50` SQL library
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+- **Hosting:** Render
 
-## app.py
-app.py is the Flask backend that connects the website to the SQLite database (project.db) and serves the main page. It has a single / route that runs a query using ORDER BY RANDOM() LIMIT 1 to grab one random word set and pass the three clue words along with the answer into the HTML template. At first I thought about using POST requests and Flask sessions to check guesses and track attempts on the server, since that would hide the answer from View Page Source, but because this is a simple single-page game with no logins or leaderboards, handling everything on a GET route with JavaScript ended up being way cleaner and avoided unnecessary page reloads. I also kept the @app.after_request block to disable browser caching so refreshes always show the latest changes and a new random puzzle. The SQLite database has one table with 4 columns: id, firstWord, secondWord, thirdWord and guessWord. There are 250+ word sets (rows).
-
-## index.html
-index.html handles the entire layout of COMM ON IN and runs the actual game logic in the browser with JavaScript. It displays the centered title, three word boxes (with the last two hidden as mystery boxes using a data-word attribute), three guess inputs where only the active one is enabled, and popups for winning, losing, and "How to Play." When a player submits a guess, e.preventDefault() stops the page from reloading, compares the typed word to the target word, and either pops up the win screen or turns the box red, disables it, reveals the next mystery word, and unlocks the next input (adding fill-in-the-blank underscores as a placeholder on the final attempt). Doing the logic in JavaScript made the game feel instant and kept the code easy to manage, though the trade-off is that someone could technically inspect the page source to peek at the answer.
-
-## word_set.py
-word_set.py is just a quick way to load all the puzzle data into project.db without manually typing hundreds of INSERT statements in the terminal. It stores a Python list of tuples—each with three clue words and the common answer—and loops through them with the cs50 SQL library to populate the words table in one run. One design choice I had to rethink here was the style of the puzzles themselves: the first batch used compound-word connections (like dog/light/tree → house), which I ended up deleting and replacing with sets where all three items genuinely share a physical part, material, or trait (like apple, tomato, cherry → seed) so the clues actually fit the theme of the game.
+## Key Features
+- **250+ curated word sets** stored in SQLite and managed via `word_set.py`
+- **Zero-reload gameplay** handled client-side in JavaScript on a single `GET` route
+- **Interactive 3-slide "How to Play" modal** with smooth slide-fade transitions
+- **Responsive monochrome UI** with semantic red/green feedback states
