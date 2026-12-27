@@ -1,5 +1,5 @@
 # COMM ON IN
-
+# VIDEO LINK: https://youtu.be/9HM7VbXiEbg
 #### Description:
 
 COMM ON IN is a web based word game inspired by the very popular WORDLE. Here's how it works. Given are three words that have something in common. User has three attempts to guess what the common element is. Sounds simple? Nah! There's a catch! Only the first word is visible for the first guess . If the user guesses incorrect then the second word is revealed for the second guess .And again for the last one. Either the user gets it right in any one of those attempts, or the game is over. You cannot redo the same puzzle twice. Once it's gone, it's gone. Refreshing the page will give a new set of words. This game is designed for students/office workers for a quick break between tasks or taking their mind off for a quick refreshment. It serves the same purpose that wordle does. The game is just a singular webpage with no logins and unnecessary stuff. I intentionally designed it this way prioriting simplicity, time efficiency and user retention. Since, I am a wordle addict. A game similar to it was a very obvious idea to pursue.
