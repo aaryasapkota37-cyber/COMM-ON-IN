@@ -443,3 +443,162 @@ body {
 .popup-actions #closeIncorrect:hover {
     background-color: #f0f0f0;
 }
+/* === 1. Refined Editorial Palette & Typography === */
+:root {
+    --bg-page: #f8f8f7;          /* Warm off-white, softer than pure #fff */
+    --bg-card: #ffffff;
+    --text-main: #18181b;        /* Deep charcoal instead of harsh #000 */
+    --text-muted: #71717a;
+    --border-soft: #e4e4e2;
+    --border-active: #18181b;
+    --wrong-bg: #fef2f2;
+    --wrong-border: #dc2626;
+    --wrong-text: #991b1b;
+    --correct-bg: #f0fdf4;
+    --correct-border: #16a34a;
+    --correct-text: #166534;
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+    --shadow-focus: 0 0 0 3px rgba(24, 24, 27, 0.08);
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Title hierarchy */
+h1, .title {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--text-main);
+}
+
+/* === 2. Elevated Clue & Guess Boxes === */
+.word-box,
+.howto-word-box {
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 10px;
+    color: var(--text-main);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.word-box.mystery,
+.howto-word-box.mystery {
+    background-color: #f1f1ef;
+    border: 1.5px dashed #c4c4c0;
+    color: var(--text-muted);
+    box-shadow: none;
+}
+
+.guess-box,
+.howto-guess-box {
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 10px;
+    color: var(--text-main);
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.guess-box:focus {
+    outline: none;
+    border-color: var(--border-active);
+    box-shadow: var(--shadow-focus);
+}
+
+.guess-box.wrong,
+.howto-guess-box.wrong {
+    background-color: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+    box-shadow: none;
+}
+
+.guess-box.correct,
+.howto-guess-box.correct {
+    background-color: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+    box-shadow: none;
+}
+
+/* Soften primary buttons */
+.next-btn,
+.popup-box button:not(.slide-arrow) {
+    background-color: var(--text-main);
+    color: #ffffff;
+    border: 1.5px solid var(--text-main);
+    border-radius: 8px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    box-shadow: var(--shadow-card);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.next-btn:hover,
+.popup-box button:not(.slide-arrow):hover {
+    background-color: #2f2f35;
+    transform: translateY(-1px);
+}
+
+.next-btn:active,
+.popup-box button:not(.slide-arrow):active {
+    transform: translateY(0);
+}
+
+/* === 3. Tactile Micro-Animations === */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-6px); }
+    40%      { transform: translateX(6px); }
+    60%      { transform: translateX(-4px); }
+    80%      { transform: translateX(4px); }
+}
+
+.shake {
+    animation: shake 0.35s ease;
+}
+
+@keyframes revealPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.reveal-pop {
+    animation: revealPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes correctPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.correct-pop {
+    animation: correctPop 0.3s ease;
+}
+
+/* Softer popups */
+.popup-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
