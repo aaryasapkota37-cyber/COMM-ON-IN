@@ -6,9 +6,8 @@
     <title>COMM ON IN</title>
     <link rel="stylesheet" href="static/styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -24,114 +23,104 @@
                 <span id="word3" class="word-box mystery" data-word="{{ thirdWord }}">?</span>
             </div>
 
-
             <div class="row">
-                <input id="guess1" class="guess-box" autocomplete="off" type="text">
-                <input id="guess2" class="guess-box" autocomplete="off" type="text" disabled>
-                <input id="guess3" class="guess-box" autocomplete="off" type="text" disabled>
+                <input id="guess1" class="guess-box" autocomplete="off" type="text" style="text-transform: uppercase;">
+                <input id="guess2" class="guess-box" autocomplete="off" type="text" style="text-transform: uppercase;" disabled>
+                <input id="guess3" class="guess-box" autocomplete="off" type="text" style="text-transform: uppercase;" disabled>
             </div>
 
             <input type="submit" hidden>
         </form>
-        <!-- Inside .container, right below </form> -->
-<button type="button" id="nextBtn" class="next-btn">Next</button>
 
+        <button type="button" id="nextBtn" class="next-btn">Next</button>
     </div>
 
     <!-- Correct Popup -->
-    <!-- Correct Popup -->
-<div class="popup-overlay" id="correctPopup" style="display: none;">
-    <div class="popup-box">
-        <h2>You got it!</h2>
-        <div class="popup-actions">
-            <button type="button" id="nextCorrectBtn">Next Puzzle</button>
-            <button type="button" id="closeCorrect">Close</button>
+    <div class="popup-overlay" id="correctPopup" style="display: none;">
+        <div class="popup-box">
+            <h2>You got it!</h2>
+            <div class="popup-actions">
+                <button type="button" id="nextCorrectBtn">Next Puzzle</button>
+                <button type="button" id="closeCorrect">Close</button>
+            </div>
         </div>
     </div>
-</div>
 
-<!-- Incorrect Popup -->
-<div class="popup-overlay" id="incorrectPopup" style="display: none;">
-    <div class="popup-box">
-        <h1> ANSWER: {{guessWord}}</h1>
-        <div class="popup-actions">
-            <button type="button" id="nextIncorrectBtn">Next Puzzle</button>
-            <button type="button" id="closeIncorrect">Close</button>
+    <!-- Incorrect Popup -->
+    <div class="popup-overlay" id="incorrectPopup" style="display: none;">
+        <div class="popup-box">
+            <h1>ANSWER: {{guessWord}}</h1>
+            <div class="popup-actions">
+                <button type="button" id="nextIncorrectBtn">Next Puzzle</button>
+                <button type="button" id="closeIncorrect">Close</button>
+            </div>
         </div>
     </div>
-</div>
 
-    <!-- how to play pop up-->
+    <!-- How to Play 3-Slide Popup -->
+    <div class="popup-overlay" id="howToPlayPopup" style="display: none;">
+        <div class="popup-box how-to-play-box">
 
-   <!-- How to Play Popup -->
-<!-- How to Play 3-Slide Popup -->
-<div class="popup-overlay" id="howToPlayPopup" style="display: none;">
-    <div class="popup-box how-to-play-box">
+            <!-- Navigation Arrows -->
+            <button type="button" id="prevSlide" class="slide-arrow arrow-left">&lt;</button>
+            <button type="button" id="nextSlide" class="slide-arrow arrow-right">&gt;</button>
 
-        <!-- Navigation Arrows -->
-        <button type="button" id="prevSlide" class="slide-arrow arrow-left">&lt;</button>
-        <button type="button" id="nextSlide" class="slide-arrow arrow-right">&gt;</button>
+            <!-- Slide 1 -->
+            <div class="howto-slide active-slide">
+                <h2 class="howto-title">Find the common element in the following three words. Two are hidden. Each guess reveals next word</h2>
 
-        <!-- Slide 1 -->
-        <div class="howto-slide active-slide">
-            <h2 class="howto-title">Find the common element in the following three words. Two are hidden. Each guess reveals next word</h2>
+                <div class="howto-row">
+                    <span class="howto-word-box">APPLE</span>
+                    <span class="howto-word-box mystery">?</span>
+                    <span class="howto-word-box mystery">?</span>
+                </div>
 
-            <div class="howto-row">
-                <span class="howto-word-box">APPLE</span>
-                <span class="howto-word-box mystery">?</span>
-                <span class="howto-word-box mystery">?</span>
+                <div class="howto-row">
+                    <span class="howto-guess-box neutral active-typing">FRUIT</span>
+                    <span class="howto-guess-box empty"></span>
+                    <span class="howto-guess-box empty"></span>
+                </div>
             </div>
 
-            <div class="howto-row">
-        <span class="howto-guess-box neutral active-typing">FRUIT</span>
-        <span class="howto-guess-box empty"></span>
-        <span class="howto-guess-box empty"></span>
+            <!-- Slide 2 -->
+            <div class="howto-slide">
+                <h2 class="howto-title">Second Guess. What is common in Apple and Tomato?</h2>
+
+                <div class="howto-row">
+                    <span class="howto-word-box">APPLE</span>
+                    <span class="howto-word-box">TOMATO</span>
+                    <span class="howto-word-box mystery">?</span>
+                </div>
+
+                <div class="howto-row">
+                    <span class="howto-guess-box wrong">FRUIT</span>
+                    <span class="howto-guess-box neutral active-typing">RED</span>
+                    <span class="howto-guess-box empty"></span>
+                </div>
             </div>
+
+            <!-- Slide 3 -->
+            <div class="howto-slide">
+                <h2 class="howto-title">Final Guess</h2>
+
+                <div class="howto-row">
+                    <span class="howto-word-box">APPLE</span>
+                    <span class="howto-word-box">TOMATO</span>
+                    <span class="howto-word-box">CHERRY</span>
+                </div>
+
+                <div class="howto-row">
+                    <span class="howto-guess-box wrong">FRUIT</span>
+                    <span class="howto-guess-box wrong">RED</span>
+                    <span class="howto-guess-box correct">SEED</span>
+                </div>
+            </div>
+
+            <div class="slide-indicator" id="slideIndicator">1 / 3</div>
+            <button type="button" id="closeHowToPlay">Close</button>
         </div>
-
-        <!-- Slide 2 -->
-        <div class="howto-slide">
-            <h2 class="howto-title">Second Guess.
-                What is common in Apple and Tomato?</h2>
-
-            <div class="howto-row">
-                <span class="howto-word-box">APPLE</span>
-                <span class="howto-word-box">TOMATO</span>
-                <span class="howto-word-box mystery">?</span>
-            </div>
-
-            <div class="howto-row">
-                <span class="howto-guess-box wrong">FRUIT</span>
-                <span class="howto-guess-box neutral active-typing">RED</span>
-                <span class="howto-guess-box empty"></span>
-            </div>
-        </div>
-
-        <!-- Slide 3 -->
-        <div class="howto-slide">
-            <h2 class="howto-title">Final Guess</h2>
-
-            <div class="howto-row">
-                <span class="howto-word-box">APPLE</span>
-                <span class="howto-word-box">TOMATO</span>
-                <span class="howto-word-box">CHERRY</span>
-            </div>
-
-            <div class="howto-row">
-                <span class="howto-guess-box wrong">FRUIT</span>
-                <span class="howto-guess-box wrong">RED</span>
-                <span class="howto-guess-box correct">SEED</span>
-            </div>
-        </div>
-
-        <div class="slide-indicator" id="slideIndicator">1 / 3</div>
-        <button type="button" id="closeHowToPlay">Close</button>
     </div>
-</div>
 
-
-
-    </div>
     <script>
 const targetWord = "{{ guessWord }}".trim().toUpperCase();
 const wordBoxes = [
@@ -147,64 +136,59 @@ const inputs = [
 const correctPopup = document.getElementById("correctPopup");
 const incorrectPopup = document.getElementById("incorrectPopup");
 
+// Keep text uppercase while typing
+inputs.forEach((input) => {
+    input.addEventListener("input", function () {
+        this.value = this.value.toUpperCase();
+    });
+});
 
 let currentStep = 0; // 0 = 1st box, 1 = 2nd box, 2 = 3rd box
 
 document.getElementById("gameForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const currentInput = inputs[currentStep];  //helps to track where the program is currently
+    const currentInput = inputs[currentStep];
     const userGuess = currentInput.value.trim().toUpperCase();
 
     if (!userGuess) return;
 
     if (userGuess === targetWord) {
         currentInput.value = userGuess;
-        currentInput.classList.add("correct");
         currentInput.disabled = true;
-        // Replace your old: correctPopup.style.display = "flex";
-    currentInput.classList.add("correct", "correct-pop");
+        currentInput.classList.add("correct", "correct-pop");
 
-setTimeout(() => {
-    correctPopup.style.display = "flex";
-}, 320);
-;
+        setTimeout(() => {
+            correctPopup.style.display = "flex";
+        }, 320);
     } else {
-        // Turn current guess box red, keep typed text, disable
+        // Turn current guess box red, shake it, keep typed text, disable
         currentInput.value = userGuess;
-        currentInput.classList.add("wrong");
+        currentInput.classList.add("wrong", "shake");
         currentInput.disabled = true;
+        setTimeout(() => currentInput.classList.remove("shake"), 400);
 
-       if (currentStep < 2) {
-    currentStep++;
+        if (currentStep < 2) {
+            currentStep++;
 
-    // Reveal the next mystery word box
-    const nextWordBox = wordBoxes[currentStep];
-    nextWordBox.textContent = nextWordBox.dataset.word;
-    nextWordBox.classList.remove("mystery");
-           // 1. Shake the wrong guess box
-currentInput.classList.add("wrong", "shake");
-setTimeout(() => currentInput.classList.remove("shake"), 400);
+            // Reveal the next mystery word box with pop animation
+            const nextWordBox = wordBoxes[currentStep];
+            nextWordBox.textContent = nextWordBox.dataset.word;
+            nextWordBox.classList.remove("mystery");
+            nextWordBox.classList.add("reveal-pop");
 
-// 2. Right where you reveal the next mystery word box:
-nextMysteryBox.textContent = nextMysteryBox.dataset.word;
-nextMysteryBox.classList.remove("mystery");
-nextMysteryBox.classList.add("reveal-pop");
+            // If this is the 3rd and final guess box, show fill-in-the-blanks
+            if (currentStep === 2) {
+                const blanks = Array(targetWord.length).fill("_").join(" ");
+                inputs[currentStep].placeholder = blanks;
+            }
 
-
-    // If this is the 3rd and final guess box, show fill-in-the-blanks
-    if (currentStep === 2) {
-        const blanks = Array(targetWord.length).fill("_").join(" ");
-        inputs[currentStep].placeholder = blanks;
-    }
-
-    // Enable and focus the next guess box
-    inputs[currentStep].disabled = false;
-    inputs[currentStep].focus();
-} else {
-    incorrectPopup.style.display = "flex";
-}
-
+            // Enable and focus the next guess box
+            inputs[currentStep].disabled = false;
+            inputs[currentStep].focus();
+        } else {
+            incorrectPopup.style.display = "flex";
+        }
     }
 });
 
@@ -215,6 +199,7 @@ document.getElementById("closeCorrect").addEventListener("click", function () {
 document.getElementById("closeIncorrect").addEventListener("click", function () {
     incorrectPopup.style.display = "none";
 });
+
 const howToPlayBtn = document.getElementById("howToPlayBtn");
 const howToPlayPopup = document.getElementById("howToPlayPopup");
 const closeHowToPlay = document.getElementById("closeHowToPlay");
@@ -257,6 +242,7 @@ nextSlideBtn.addEventListener("click", function () {
 closeHowToPlay.addEventListener("click", function () {
     howToPlayPopup.style.display = "none";
 });
+
 function loadNextPuzzle() {
     window.location.reload();
 }
@@ -264,7 +250,6 @@ function loadNextPuzzle() {
 document.getElementById("nextBtn").addEventListener("click", loadNextPuzzle);
 document.getElementById("nextCorrectBtn").addEventListener("click", loadNextPuzzle);
 document.getElementById("nextIncorrectBtn").addEventListener("click", loadNextPuzzle);
-
     </script>
 
 </body>
