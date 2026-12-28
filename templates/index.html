@@ -37,15 +37,19 @@
     </div>
 
     <!-- Correct Popup -->
-    <div class="popup-overlay" id="correctPopup" style="display: none;">
-        <div class="popup-box">
-            <h2>You got it!</h2>
-            <div class="popup-actions">
-                <button type="button" id="nextCorrectBtn">Next Puzzle</button>
-                <button type="button" id="closeCorrect">Close</button>
-            </div>
+    <!-- Correct Popup -->
+<div class="popup-overlay" id="correctPopup" style="display: none;">
+    <div class="popup-box win-box">
+        <div class="confetti-container" id="confettiContainer"></div>
+        <div class="win-checkmark">✓</div>
+        <h2>You got it!</h2>
+        <div class="popup-actions">
+            <button type="button" id="nextCorrectBtn">Next Puzzle</button>
+            <button type="button" id="closeCorrect">Close</button>
         </div>
     </div>
+</div>
+
 
     <!-- Incorrect Popup -->
     <div class="popup-overlay" id="incorrectPopup" style="display: none;">
