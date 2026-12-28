@@ -895,4 +895,24 @@ body {
         transform: translateY(180px) rotate(320deg);
     }
 }
+/* === Subtle Secondary Style for Share Button === */
+.popup-box button.share-btn {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1.5px solid var(--border-active);
+}
+
+.popup-box button.share-btn:hover {
+    background-color: var(--bg-page);
+}
+
+[data-theme="dark"] .popup-box button.share-btn {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1.5px solid var(--border-active);
+}
+
+[data-theme="dark"] .popup-box button.share-btn:hover {
+    background-color: #27272a;
+}
 
