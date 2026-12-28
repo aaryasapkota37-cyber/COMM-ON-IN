@@ -43,10 +43,13 @@
         <div class="confetti-container" id="confettiContainer"></div>
         <div class="win-checkmark">✓</div>
         <h2>You got it!</h2>
-        <div class="popup-actions">
-            <button type="button" id="nextCorrectBtn">Next Puzzle</button>
-            <button type="button" id="closeCorrect">Close</button>
-        </div>
+        <!-- Inside #correctPopup .popup-actions -->
+<div class="popup-actions">
+    <button type="button" id="shareCorrectBtn" class="share-btn">Share</button>
+    <button type="button" id="nextCorrectBtn">Next Puzzle</button>
+    <button type="button" id="closeCorrect">Close</button>
+</div>
+
     </div>
 </div>
 
@@ -55,10 +58,13 @@
     <div class="popup-overlay" id="incorrectPopup" style="display: none;">
         <div class="popup-box">
             <h1>ANSWER: {{guessWord}}</h1>
-            <div class="popup-actions">
-                <button type="button" id="nextIncorrectBtn">Next Puzzle</button>
-                <button type="button" id="closeIncorrect">Close</button>
-            </div>
+            <!-- Inside #incorrectPopup .popup-actions -->
+<div class="popup-actions">
+    <button type="button" id="shareIncorrectBtn" class="share-btn">Share</button>
+    <button type="button" id="nextIncorrectBtn">Next Puzzle</button>
+    <button type="button" id="closeIncorrect">Close</button>
+</div>
+
         </div>
     </div>
 
@@ -297,6 +303,63 @@ function launchConfetti() {
         container.appendChild(piece);
     }
 }
+function buildShareText() {
+    let grid = "";
+    let solved = false;
+    let tries = 0;
+
+    inputs.forEach((input) => {
+        if (input.classList.contains("correct")) {
+            grid += "🟩";
+            solved = true;
+            tries++;
+        } else if (input.classList.contains("wrong")) {
+            grid += "🟥";
+            tries++;
+        } else {
+            grid += "⬜";
+        }
+    });
+
+    const score = solved ? `${tries}/3` : "X/3";
+    return `COMM ON IN\n${grid} (${score})\n${window.location.href}`;
+}
+
+async function handleShare(button) {
+    const shareText = buildShareText();
+
+    // Try native mobile share sheet first (great on iPhone)
+    if (navigator.share) {
+        try {
+            await navigator.share({ text: shareText });
+            return;
+        } catch (err) {
+            // If user cancels share sheet, just stop quietly
+            if (err.name === "AbortError") return;
+        }
+    }
+
+    // Fallback: copy to clipboard (desktop or unsupported browsers)
+    try {
+        await navigator.clipboard.writeText(shareText);
+        const originalText = button.textContent;
+        button.textContent = "Copied!";
+        setTimeout(() => {
+            button.textContent = originalText;
+        }, 1600);
+    } catch (err) {
+        // Basic fallback if clipboard API is blocked
+        prompt("Copy your result:", shareText);
+    }
+}
+
+document.getElementById("shareCorrectBtn").addEventListener("click", function () {
+    handleShare(this);
+});
+
+document.getElementById("shareIncorrectBtn").addEventListener("click", function () {
+    handleShare(this);
+});
 
     </script>
 
