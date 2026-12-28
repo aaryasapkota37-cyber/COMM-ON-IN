@@ -176,26 +176,31 @@ document.getElementById("gameForm").addEventListener("submit", function (e) {
         setTimeout(() => currentInput.classList.remove("shake"), 400);
 
         if (currentStep < 2) {
-            currentStep++;
+    currentStep++;
 
-            // Reveal the next mystery word box with pop animation
-            const nextWordBox = wordBoxes[currentStep];
-            nextWordBox.textContent = nextWordBox.dataset.word;
-            nextWordBox.classList.remove("mystery");
-            nextWordBox.classList.add("reveal-pop");
+    // Reveal the next mystery word box with pop animation
+    const nextWordBox = wordBoxes[currentStep];
+    nextWordBox.textContent = nextWordBox.dataset.word;
+    nextWordBox.classList.remove("mystery");
+    nextWordBox.classList.add("reveal-pop");
 
-            // If this is the 3rd and final guess box, show fill-in-the-blanks
-            if (currentStep === 2) {
-                const blanks = Array(targetWord.length).fill("_").join(" ");
-                inputs[currentStep].placeholder = blanks;
-            }
+    // If this is the 3rd and final guess box, show fill-in-the-blanks
+    if (currentStep === 2) {
+        const blanks = Array(targetWord.length).fill("_").join(" ");
+        inputs[currentStep].placeholder = blanks;
+    }
 
-            // Enable and focus the next guess box
-            inputs[currentStep].disabled = false;
-            inputs[currentStep].focus();
-        } else {
-            incorrectPopup.style.display = "flex";
-        }
+    // Enable the next box BEFORE disabling the old one (fixes iOS focus quirk)
+    const nextInput = inputs[currentStep];
+    nextInput.disabled = false;
+    nextInput.removeAttribute("disabled");
+    nextInput.focus();
+
+    currentInput.disabled = true;
+} else {
+    incorrectPopup.style.display = "flex";
+}
+
     }
 });
 
