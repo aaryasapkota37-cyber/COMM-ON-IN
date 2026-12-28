@@ -262,8 +262,9 @@ closeHowToPlay.addEventListener("click", function () {
 });
 
 function loadNextPuzzle() {
-    window.location.reload();
+    window.location.href = "/";
 }
+
 
 document.getElementById("nextBtn").addEventListener("click", loadNextPuzzle);
 document.getElementById("nextCorrectBtn").addEventListener("click", loadNextPuzzle);
