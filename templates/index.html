@@ -159,14 +159,16 @@ document.getElementById("gameForm").addEventListener("submit", function (e) {
     if (!userGuess) return;
 
     if (userGuess === targetWord) {
-        currentInput.value = userGuess;
-        currentInput.disabled = true;
-        currentInput.classList.add("correct", "correct-pop");
+    currentInput.value = userGuess;
+    currentInput.disabled = true;
+    currentInput.classList.add("correct", "correct-pop");
 
-        setTimeout(() => {
-            correctPopup.style.display = "flex";
-        }, 320);
-    } else {
+    setTimeout(() => {
+        correctPopup.style.display = "flex";
+        launchConfetti();
+    }, 320);
+}
+ else {
         // Turn current guess box red, shake it, keep typed text, disable
         currentInput.value = userGuess;
         currentInput.classList.add("wrong", "shake");
