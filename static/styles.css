@@ -769,3 +769,74 @@ body,
     border-color: #18181b;
     transform: translateY(-1px);
 }
+/* === 1. Subtle Architectural Dot-Grid Canvas === */
+body {
+    background-image: radial-gradient(rgba(24, 24, 27, 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+[data-theme="dark"] body {
+    background-image: radial-gradient(rgba(244, 244, 245, 0.05) 1px, transparent 1px);
+}
+
+/* === 2. Refined Caret, Selection & Hint Placeholder === */
+::selection {
+    background-color: var(--text-main);
+    color: var(--bg-page);
+}
+
+.guess-box {
+    caret-color: var(--text-main);
+}
+
+.guess-box::placeholder {
+    color: var(--text-muted);
+    letter-spacing: 0.16em;
+    font-weight: 500;
+    opacity: 0.75;
+}
+
+/* === 3. Crisp 3D-like Button Press Feedback === */
+.next-btn:active,
+.popup-box button:not(.slide-arrow):active,
+.how-to-play:active,
+.theme-toggle:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* === 4. Mobile Responsiveness & No iOS Auto-Zoom === */
+@media (max-width: 600px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .title {
+        font-size: 1.5rem;
+        letter-spacing: 0.12em;
+    }
+
+    .row {
+        gap: 8px;
+    }
+
+    .word-box,
+    .guess-box {
+        font-size: 16px; /* Prevents iOS Safari auto-zoom on tap */
+        padding: 12px 6px;
+        letter-spacing: 0.06em;
+    }
+
+    .how-to-play {
+        top: 14px;
+        right: 14px;
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .theme-toggle {
+        top: 14px;
+        left: 14px;
+        width: 34px;
+        height: 34px;
+    }
+}
