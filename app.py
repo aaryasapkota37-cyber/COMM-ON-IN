@@ -11,14 +11,14 @@ def index():
     rows = []
     if puzzle_id is not None:
         rows = db.execute(
-            "SELECT id, first_word, second_word, third_word, guess_word FROM puzzles WHERE id = ?",
+            "SELECT id, firstWord, secondWord, thirdWord, guessWord FROM puzzles WHERE id = ?",
             puzzle_id
         )
 
     # Fallback to a random puzzle if no ?puzzle= parameter (or invalid ID)
     if not rows:
         rows = db.execute(
-            "SELECT id, first_word, second_word, third_word, guess_word FROM puzzles ORDER BY RANDOM() LIMIT 1"
+            "SELECT id, firstWord, secondWord, thirdWord, guessWord FROM puzzles ORDER BY RANDOM() LIMIT 1"
         )
 
     row = rows[0]
@@ -26,9 +26,9 @@ def index():
     return render_template(
         "index.html",
         puzzleId=row["id"],
-        firstWord=row["first_word"],
-        secondWord=row["second_word"],
-        thirdWord=row["third_word"],
-        guessWord=row["guess_word"],
+        firstWord=row["firstWord"],
+        secondWord=row["secondWord"],
+        thirdWord=row["thirdWord"],
+        guessWord=row["guessWord"],
     )
 
