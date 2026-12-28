@@ -2,7 +2,7 @@ from flask import Flask, render_template, request
 from cs50 import SQL
 
 app = Flask(__name__)
-db = SQL("sqlite:///your_database.db")  # keep your existing database filename
+db = SQL("sqlite:///project.db")  # keep your existing database filename
 
 @app.route("/")
 def index():
