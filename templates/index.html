@@ -133,6 +133,8 @@
     </div>
 
     <script>
+        const puzzleId = "{{ puzzleId }}";
+
 const targetWord = "{{ guessWord }}".trim().toUpperCase();
 const wordBoxes = [
     document.getElementById("word1"),
@@ -323,7 +325,9 @@ function buildShareText() {
     });
 
     const score = solved ? `${tries}/3` : "X/3";
-    return `COMM ON IN\n${grid} (${score})\n${window.location.href}`;
+    const shareUrl = `${window.location.origin}/?puzzle=${puzzleId}`;
+    return `COMM ON IN #${puzzleId}\n${grid} (${score})\n${shareUrl}`;
+
 }
 
 async function handleShare(button) {
