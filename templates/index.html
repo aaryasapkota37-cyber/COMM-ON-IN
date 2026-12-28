@@ -277,6 +277,21 @@ themeToggle.addEventListener("click", function () {
         themeToggle.textContent = "☀️";
     }
 });
+function launchConfetti() {
+    const container = document.getElementById("confettiContainer");
+    container.innerHTML = "";
+    const colors = ["#16a34a", "#22c55e", "#18181b", "#a1a1aa", "#e4e4e2"];
+
+    for (let i = 0; i < 28; i++) {
+        const piece = document.createElement("span");
+        piece.classList.add("confetti-piece");
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = `${Math.random() * 0.25}s`;
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+        container.appendChild(piece);
+    }
+}
 
     </script>
 
