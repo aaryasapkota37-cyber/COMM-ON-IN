@@ -13,6 +13,8 @@
 
 <button type="button" id="howToPlayBtn" class="how-to-play">How to Play</button>
 <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    <button type="button" id="soundToggle" class="sound-toggle" aria-label="Toggle sound">🔊</button>
+
 
     <div class="container">
         <h1 class="title">COMM ON IN</h1>
@@ -149,6 +151,71 @@ const inputs = [
 const correctPopup = document.getElementById("correctPopup");
 const incorrectPopup = document.getElementById("incorrectPopup");
 
+        // === Minimalist Web Audio Sound Engine ===
+let audioCtx = null;
+let soundEnabled = localStorage.getItem("sound") !== "off";
+const soundToggle = document.getElementById("soundToggle");
+
+if (soundToggle) {
+    soundToggle.textContent = soundEnabled ? "🔊" : "🔇";
+    soundToggle.addEventListener("click", function () {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem("sound", soundEnabled ? "on" : "off");
+        soundToggle.textContent = soundEnabled ? "🔊" : "🔇";
+        if (soundEnabled) playReveal(); // Subtle confirmation click
+    });
+}
+
+function getAudioContext() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+    }
+    return audioCtx;
+}
+
+function playTone(freq, duration, type = "sine", volume = 0.08, delay = 0) {
+    if (!soundEnabled) return;
+    const ctx = getAudioContext();
+    const now = ctx.currentTime + delay;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+
+    // Soft attack & clean fade-out (no harsh clicks)
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+}
+
+// Soft rising wood-block pop for revealing a clue
+function playReveal() {
+    playTone(520, 0.09, "triangle", 0.07, 0);
+}
+
+// Low muted thud for a wrong guess
+function playWrong() {
+    playTone(170, 0.14, "sine", 0.09, 0);
+    playTone(140, 0.12, "sine", 0.05, 0.06);
+}
+
+// Warm two-note chime for winning
+function playWin() {
+    playTone(523.25, 0.22, "sine", 0.08, 0);     // C5
+    playTone(659.25, 0.34, "sine", 0.08, 0.09);  // E5
+}
+
 // Keep text uppercase while typing
 inputs.forEach((input) => {
     input.addEventListener("input", function () {
@@ -169,6 +236,8 @@ document.getElementById("gameForm").addEventListener("submit", function (e) {
     if (userGuess === targetWord) {
     currentInput.value = userGuess;
     currentInput.disabled = true;
+        playWin();
+
     currentInput.classList.add("correct", "correct-pop");
 
     setTimeout(() => {
@@ -179,12 +248,15 @@ document.getElementById("gameForm").addEventListener("submit", function (e) {
  else {
         // Turn current guess box red, shake it, keep typed text, disable
         currentInput.value = userGuess;
+         playWrong();
+
         currentInput.classList.add("wrong", "shake");
         currentInput.disabled = true;
         setTimeout(() => currentInput.classList.remove("shake"), 400);
 
         if (currentStep < 2) {
     currentStep++;
+    playReveal();
 
     // Reveal the next mystery word box with pop animation
     const nextWordBox = wordBoxes[currentStep];
